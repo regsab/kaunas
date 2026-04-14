@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaunas | Kultūros ir Inovacijų Širdis</title>
+    <!-- Importuojame Google šriftus (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- KINTAMIEJI (Spalvų paletė ir kt.) --- */
+        :root {
+            --primary-color: #1A4D2E; /* Tamsiai žalia */
+            --primary-light: #4F6F52; /* Šviesesnė žalia */
+            --accent-color: #F4A261; /* Oranžinė/Geltona mygtukams */
+            --accent-hover: #E76F51; /* Tamsesnė oranžinė hover efektui */
+            --text-dark: #2b2b2b;
+            --text-light: #ffffff;
+            --bg-light: #f8f9fa;
+            --transition: all 0.3s ease-in-out;
+            --container-width: 1200px;
+        }
+
+        /* --- RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- MYGTUKAI --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(231, 111, 81, 0.3);
+        }
+
+        /* --- 1. HEADER (Antraštė ir Meniu) --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links li a {
+            font-weight: 500;
+            color: var(--text-dark);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobiliojo meniu mygtukas (Burger icon) */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 5px 0;
+            transition: var(--transition);
+        }
+
+        /* --- 2. HERO SEKCIJA --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* Placeholder fono nuotrauka (Rekomenduojama pakeisti realia Kauno nuotrauka) */
+            background: linear-gradient(rgba(26, 77, 46, 0.7), rgba(26, 77, 46, 0.7)), url('https://images.unsplash.com/photo-1600623471616-8c1966c91ff6?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: var(--text-light);
+            padding: 0 1rem;
+            margin-top: 0; /* Nes header yra fixed */
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        /* --- 3. APIE MIESTĄ (About) --- */
+        .about {
+            padding: 6rem 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- 4. LANKYTINOS VIETOS (Highlights) --- */
+        .highlights {
+            padding: 6rem 0;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 4rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        .card {
+            background: var(--text-light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-img-container {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-container img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .card-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .card-link svg {
+            width: 16px;
+            height: 16px;
+            margin-left: 5px;
+            transition: var(--transition);
+        }
+
+        .card-link:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* --- 5. FOOTER (Poruslapė) --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--bg-light);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-col p, .footer-col ul {
+            font-size: 0.9rem;
+            color: #d1d1d1;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul li a {
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--text-light);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            color: #a1a1a1;
+        }
+
+        /* --- MEDIA QUERIES (Responsiveness) --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .about-text { text-align: center; }
+            .about-image { order: -1; max-width: 600px; margin: 0 auto; }
+        }
+
+        @media (max-width: 768px) {
+            /* Mobiliojo meniu pritaikymas */
+            .hamburger { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background: white;
+                text-align: center;
+                padding: 2rem 0;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+                transition: 0.3s ease-in-out;
+            }
+            .nav-links.active { left: 0; }
+            .nav-links li { margin: 1rem 0; }
+            
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Kau<span>nas</span></a>
+            
+            <!-- Burger Icon for Mobile -->
+            <button class="hamburger" id="hamburgerBtn" aria-label="Atidaryti meniu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#apie">Apie</a></li>
+                <li><a href="#lankytinos-vietos">Lankytinos vietos</a></li>
+                <li><a href="#renginiai">Renginiai</a></li>
+                <li><a href="#kontaktai">Kontaktai</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO SEKCIJA -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Kaunas – Kultūros ir Inovacijų Širdis</h1>
+                <p>Pažinkite miestą, kuriame susipina unikali tarpukario architektūra, žalia gamta ir pulsuojantis šiuolaikinis gyvenimas.</p>
+                <a href="#lankytinos-vietos" class="btn">Atraskite Kauną</a>
+            </div>
+        </section>
+
+        <!-- 3. APIE MIESTĄ -->
+        <section id="apie" class="about container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>Miestas, Kuriame Kuriama Istorija</h2>
+                    <p>Kaunas – tai miestas, turintis gilią istoriją ir drąsų žvilgsnį į ateitį. Nuo didingos pilies iki modernių verslo centrų, čia kiekvienas kampelis pasakoja savo unikalią istoriją.</p>
+                    <p>Kaip buvusi Europos kultūros sostinė (2022 m.), Kaunas įrodė, kad yra atviras, kūrybiškas ir nuolat augantis miestas. Kviečiame pasinerti į mūsų gatvių šurmulį, paskanauti vietinės kavos Laisvės alėjoje ir pajausti tikrąją Kauno dvasią.</p>
+                    <a href="#" class="btn" style="margin-top: 1rem;">Skaityti miesto istoriją</a>
+                </div>
+                <div class="about-image">
+                    <!-- Placeholder nuotrauka: bendras miesto vaizdas/architektūra -->
+                    <img src="https://images.unsplash.com/photo-1583508460670-362ba2a76fbd?auto=format&fit=crop&w=800&q=80" alt="Kauno architektūra">
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LANKYTINOS VIETOS -->
+        <section id="lankytinos-vietos" class="highlights">
+            <div class="container">
+                <h2 class="section-title">Populiariausios Lankytinos Vietos</h2>
+                <p class="section-subtitle">Nepraleiskite progos aplankyti šių ypatingų Kauno perlų.</p>
+                
+                <div class="cards-grid">
+                    <!-- Kortelė 1 -->
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="https://images.unsplash.com/photo-1555990538-2fd5112bd278?auto=format&fit=crop&w=600&q=80" alt="Kauno pilis">
+                        </div>
+                        <div class="card-content">
+                            <h3>Kauno pilis</h3>
+                            <p>Seniausia mūrinė pilis Lietuvoje, stūksanti įspūdingoje Nemuno ir Neries santakoje. Tai puiki vieta pasinerti į viduramžių istoriją.</p>
+                            <a href="#" class="card-link">Skaityti daugiau 
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kortelė 2 -->
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="https://images.unsplash.com/photo-1590487988256-9ed24133863e?auto=format&fit=crop&w=600&q=80" alt="Pažaislio vienuolynas">
+                        </div>
+                        <div class="card-content">
+                            <h3>Pažaislio vienuolynas</h3>
+                            <p>Vienas gražiausių brandžiojo baroko architektūros šedevrų Šiaurės Rytų Europoje, įsikūręs vaizdingame Kauno marių pusiasalyje.</p>
+                            <a href="#" class="card-link">Skaityti daugiau 
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kortelė 3 -->
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="https://images.unsplash.com/photo-1517685633466-403d6955ae1d?auto=format&fit=crop&w=600&q=80" alt="Laisvės alėja">
+                        </div>
+                        <div class="card-content">
+                            <h3>Laisvės alėja</h3>
+                            <p>Ilgiausia pėsčiųjų gatvė Rytų Europoje. Čia gausu jaukių kavinių, restoranų, teatrų ir istorinių tarpukario architektūros pastatų.</p>
+                            <a href="#" class="card-link">Skaityti daugiau 
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. FOOTER -->
+    <footer id="kontaktai">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Apie Kauną</h3>
+                    <p>Oficialus Kauno miesto turizmo ir investicijų puslapis. Atraskite, patirkite ir įsimylėkite Kauną – miestą, pilną kultūros ir gyvybės.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Naudingos nuorodos</h3>
+                    <ul>
+                        <li><a href="#">Turizmo informacija</a></li>
+                        <li><a href="#">Viešasis transportas</a></li>
+                        <li><a href="#">Muziejai ir galerijos</a></li>
+                        <li><a href="#">Maitinimo įstaigos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Kontaktai</h3>
+                    <ul>
+                        <li>📍 Laisvės al. 36, Kaunas</li>
+                        <li>📞 +370 600 00000</li>
+                        <li>✉️ info@visitkaunas.lt</li>
+                    </ul>
+                    <div class="social-icons">
+                        <!-- Paprastos SVG ikonos -->
+                        <a href="#" aria-label="Facebook">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kauno Miestas. Visos teisės saugomos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS mobiliojo meniu atidarymui -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Hamburger ikonos animacija
+            hamburgerBtn.classList.toggle('is-active');
+            const spans = hamburgerBtn.querySelectorAll('span');
+            if (navLinks.classList.contains('active')) {
+                spans[0].style.transform = 'translateY(8px) rotate(45deg)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Uždaryti meniu paspaudus ant nuorodos (mobiems įrenginiams)
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const spans = hamburgerBtn.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
